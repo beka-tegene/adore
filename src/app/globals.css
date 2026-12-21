@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-hanken), var(--font-ethiopic-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bellefair), var(--font-ethiopic-serif), "Iowan Old Style", Georgia, serif;
+  --font-ethiopic: var(--font-ethiopic-serif), serif;
+
+  --color-resin: #70452e;
+  --color-sand: #d8c3a5;
+  --color-amber: #b87535;
+  --color-wood: #30231d;
+  --color-ivory: #f7f2e9;
+  --color-smoke: #a9a39b;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The brand palette is a single light theme; dark bands are set per section. */
+:root {
+  color-scheme: light;
+  --background: #f7f2e9;
+  --foreground: #30231d;
+  --card: #f7f2e9;
+  --card-foreground: #30231d;
+  --popover: #f7f2e9;
+  --popover-foreground: #30231d;
+  --primary: #30231d;
+  --primary-foreground: #f7f2e9;
+  --secondary: #d8c3a5;
+  --secondary-foreground: #30231d;
+  --muted: #eee5d6;
+  --muted-foreground: #70452e;
+  --accent: #eee5d6;
+  --accent-foreground: #30231d;
+  --destructive: #9c3222;
+  --border: #d8c3a5;
+  --input: #a9875f;
+  --ring: #b87535;
+  --radius: 0.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-[1.0625rem] leading-relaxed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-normal text-balance wrap-break-word;
+  }
+  ::selection {
+    background: #b87535;
+    color: #f7f2e9;
+  }
+}
+
+/*
+ * Ethiopic letters are taller and wider than Latin ones at the same size, so headings in
+ * Amharic and Tigrinya step down a little and get more room between lines.
+ */
+:root {
+  --heading-scale: 1;
+  --heading-leading: 0;
+}
+:root:lang(am),
+:root:lang(ti) {
+  --heading-scale: 0.74;
+  --heading-leading: 0.24;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+@utility text-display {
+  font-size: calc(clamp(2.75rem, 6.2vw, 5.75rem) * var(--heading-scale));
+  line-height: calc(1 + var(--heading-leading));
+  letter-spacing: -0.01em;
+}
+
+@utility text-title {
+  font-size: calc(clamp(2.125rem, 4.2vw, 3.75rem) * var(--heading-scale));
+  line-height: calc(1.04 + var(--heading-leading));
+}
+
+@utility text-statement {
+  font-size: calc(clamp(1.75rem, 3.1vw, 2.75rem) * var(--heading-scale));
+  line-height: calc(1.2 + var(--heading-leading));
+}
+
+/*
+ * Hero stage. Behaves like object-fit: cover, but as a real box, so the smoke
+ * can be pinned to the burner in image coordinates at any viewport size.
+ */
+.hero-stage {
+  --ratio: 16 / 9;
+  --burner-x: 71.8%;
+  --burner-y: 45%;
+  --plume-w: 34%;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: var(--ratio);
+  width: max(100%, 100svh * 16 / 9);
+}
+
+.hero-smoke {
+  position: absolute;
+  left: calc(var(--burner-x) - var(--plume-w) / 2);
+  bottom: calc(100% - var(--burner-y));
+  width: var(--plume-w);
+  height: var(--burner-y);
+}
+
+@media (orientation: portrait) {
+  .hero-stage {
+    --ratio: 9 / 16;
+    --burner-x: 32%;
+    --burner-y: 53%;
+    --plume-w: 84%;
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    width: max(100%, 100svh * 9 / 16);
+  }
+}
